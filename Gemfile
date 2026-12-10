@@ -4,7 +4,7 @@ gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 # Pipeline de assets moderno [https://github.com/rails/propshaft]
 gem "propshaft"
 # PostgreSQL para Active Record
-gem "pg", "~> 1.1"
+gem "pg", "~> 1.7"
 # Servidor web Puma [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # JavaScript con import maps, sin bundler de Node [https://github.com/rails/importmap-rails]
@@ -16,7 +16,7 @@ gem "stimulus-rails"
 # Vistas JSON de la API [https://github.com/rails/jbuilder]
 gem "jbuilder"
 # Traducciones de Rails al español (fechas, números, errores)
-gem "rails-i18n", "~> 8.0"
+gem "rails-i18n", "~> 8.1"
 
 # has_secure_password de Active Model
 gem "bcrypt", "~> 3.1.7"
@@ -62,5 +62,5 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
   # Ninguna prueba sale a internet: las APIs externas se simulan
-  gem "webmock", "~> 3.34"
+  gem "webmock", "~> 4.4"
 end
