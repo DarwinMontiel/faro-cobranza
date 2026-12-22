@@ -33,7 +33,7 @@ class PaymentAgreementsController < ApplicationController
     total = params.dig(:payment_agreement, :total_amount).to_s.split(".").first.to_s.gsub(/\D/, "").to_d
     total = @obligation.minimum_agreement_amount.ceil unless total.positive?
     @agreement = @obligation.payment_agreements.build(total_amount: total)
-    count = params[:plan_count].to_i.clamp(1, PaymentAgreement::MAX_INSTALLMENTS)
+    count = params[:plan_count].to_s.to_i.clamp(1, PaymentAgreement::MAX_INSTALLMENTS)
     first_due_on = [ parse_date(params[:plan_first_due_on]) || next_month_due_date, Date.current ].max
     build_plan(@agreement, count:, first_due_on:)
   end
@@ -45,7 +45,7 @@ class PaymentAgreementsController < ApplicationController
 
     def parse_date(value)
       Date.iso8601(value.to_s)
-    rescue Date::Error
+    rescue ArgumentError # incluye Date::Error y los textos demasiado largos
       nil
     end
 

@@ -7,7 +7,7 @@ class PasswordsController < ApplicationController
   end
 
   def create
-    if user = User.find_by(email_address: params[:email_address])
+    if user = User.find_by(email_address: params[:email_address].to_s)
       PasswordsMailer.reset(user).deliver_later
     end
 
@@ -18,7 +18,8 @@ class PasswordsController < ApplicationController
   end
 
   def update
-    if @user.update(params.permit(:password, :password_confirmation))
+    # has_secure_password ignora una contraseña vacía: sin esta condición «funcionaría» sin cambiarla.
+    if params[:password].present? && @user.update(params.permit(:password, :password_confirmation))
       @user.sessions.destroy_all
       redirect_to new_session_path, notice: "La contraseña fue restablecida."
     else

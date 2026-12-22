@@ -149,6 +149,7 @@ es:
               count_out_of_range: "deben ser entre 1 y %{max}"
               first_due_in_past: "la primera cuota no puede vencer en el pasado"
               dates_not_increasing: "deben tener fechas de vencimiento crecientes"
+              duplicate_numbers: "tienen números repetidos"
               non_business_days: "caen en días no hábiles: %{dates}"
             total_amount:
               does_not_match_installments: "no coincide con la suma de las cuotas (%{sum})"

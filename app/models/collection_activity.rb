@@ -24,7 +24,7 @@ class CollectionActivity < ApplicationRecord
   validate :not_in_the_future
   with_options if: :promise_to_pay? do
     validates :promise_date, presence: true
-    validates :promise_amount, numericality: { greater_than: 0 }
+    validates :promise_amount, numericality: { greater_than: 0, less_than: ApplicationRecord::MAX_MONEY }
     validate :promise_date_after_activity
   end
 

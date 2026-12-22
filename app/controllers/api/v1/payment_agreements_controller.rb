@@ -8,7 +8,7 @@ module Api
       end
 
       def create
-        obligation = Obligation.find_by!(number: params.require(:obligation_number))
+        obligation = requested_obligation
         result = RegisterPaymentAgreement.call(obligation:, user: current_user, params: agreement_params)
         @agreement = result.agreement
 
@@ -22,7 +22,8 @@ module Api
       private
         def agreement_params
           permitted = params.permit(:reference, :total_amount, :notes, installments: %i[number due_on amount])
-          permitted.merge(installments_attributes: permitted.delete(:installments) || [])
+          installments = Array(permitted.delete(:installments)).each { |row| dates_as_text(row, :due_on) }
+          permitted.merge(installments_attributes: installments)
         end
     end
   end

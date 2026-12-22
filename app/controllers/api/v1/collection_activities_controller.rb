@@ -3,7 +3,7 @@ module Api
     # Permite que integraciones (p. ej. los bots RPA del orquestador) registren gestiones.
     class CollectionActivitiesController < BaseController
       def create
-        obligation = Obligation.find_by!(number: params.require(:obligation_number))
+        obligation = requested_obligation
         @activity = obligation.collection_activities.build(
           activity_params.merge(user: current_user, source: :api)
         )
@@ -16,7 +16,8 @@ module Api
 
       private
         def activity_params
-          params.permit(:channel, :outcome, :notes, :occurred_at, :promise_date, :promise_amount)
+          attributes = params.permit(:channel, :outcome, :notes, :occurred_at, :promise_date, :promise_amount)
+          dates_as_text(attributes, :occurred_at, :promise_date)
         end
     end
   end
