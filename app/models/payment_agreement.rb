@@ -27,6 +27,7 @@ class PaymentAgreement < ApplicationRecord
   validates :reference, presence: true, uniqueness: true, length: { maximum: 64 }
   validates :notes, length: { maximum: 2_000 }
   validate :installments_count_in_range
+  validate :installment_numbers_are_unique
   validate :installments_add_up_to_total
   validate :obligation_has_balance, on: :create, if: :obligation
   validate :coverage_within_policy, if: -> { obligation && total_amount }
@@ -75,6 +76,11 @@ class PaymentAgreement < ApplicationRecord
       return if count.between?(1, MAX_INSTALLMENTS)
 
       errors.add(:installments, :count_out_of_range, max: MAX_INSTALLMENTS)
+    end
+
+    def installment_numbers_are_unique
+      numbers = live_installments.filter_map(&:number)
+      errors.add(:installments, :duplicate_numbers) if numbers.uniq.size < numbers.size
     end
 
     def installments_add_up_to_total

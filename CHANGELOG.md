@@ -17,6 +17,16 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) · [SemVer](
 - Los datos de demostración podían tener mora desde antes del desembolso. El modelo ahora lo
   valida y los seeds cuentan el desembolso hacia atrás desde el primer impago.
 - `bundler-audit` reportaba dos avisos en puma 8.1.1; se actualiza a 8.1.2.
+- Las pruebas de sistema fallaban con Chrome 159: ya no acepta el origen `*` que usa Capybara para
+  limpiar la sesión. Ahora se limpia el origen del servidor de pruebas.
+- La API y las pantallas respondían 500 ante datos inválidos (fechas como número, montos fuera de
+  rango, bytes nulos, `page[]=1`). Ahora responden 400, 404 o 422 con el motivo, y una prueba envía
+  decenas de valores raros a cada campo.
+- Dos cuotas con el mismo número daban el error «ya tiene un acuerdo vigente»; ahora dice cuál es.
+- Restablecer la contraseña con el campo vacío decía que había funcionado sin cambiarla.
+- `bundler-audit` reportaba avisos en siete gemas, uno crítico en `websocket-driver`: se actualizan
+  `websocket-driver`, `websocket-extensions`, `rack`, `addressable`, `crass`, `rubyzip` y
+  `action_text-trix`.
 
 ### Cambiado
 - Los datos de demostración y de pruebas usan cédulas con prefijo 99 y celulares con prefijo 399,

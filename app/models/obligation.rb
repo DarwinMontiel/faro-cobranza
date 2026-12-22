@@ -30,7 +30,7 @@ class Obligation < ApplicationRecord
   }, default: :current, validate: true
 
   validates :number, presence: true, uniqueness: true, format: { with: /\AOB-\d{7}\z/ }
-  validates :principal_balance, numericality: { greater_than_or_equal_to: 0 }
+  validates :principal_balance, numericality: { greater_than_or_equal_to: 0, less_than: ApplicationRecord::MAX_MONEY }
   validates :days_past_due, numericality: { only_integer: true, greater_than_or_equal_to: 0 }
   validates :disbursed_on, presence: true
   validate :past_due_after_disbursement

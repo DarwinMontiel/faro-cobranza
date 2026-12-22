@@ -6,7 +6,7 @@ class Pagination
     @per = per
     @count = scope.count
     @pages = [ (count / per.to_f).ceil, 1 ].max
-    @page = page.to_i.clamp(1, pages)
+    @page = page.to_s.to_i.clamp(1, pages)
     @records = scope.limit(per).offset((@page - 1) * per)
   end
 

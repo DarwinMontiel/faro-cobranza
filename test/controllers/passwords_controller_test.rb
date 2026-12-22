@@ -49,6 +49,14 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
     assert_notice "fue restablecida"
   end
 
+  test "una contraseña vacía no se da por cambiada" do
+    token = @user.password_reset_token
+    assert_no_changes -> { @user.reload.password_digest } do
+      put password_path(token), params: { password: "", password_confirmation: "" }
+      assert_redirected_to edit_password_path(token)
+    end
+  end
+
   test "no cambia la contraseña si la confirmación no coincide" do
     token = @user.password_reset_token
     assert_no_changes -> { @user.reload.password_digest } do
